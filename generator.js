@@ -181,7 +181,7 @@ const UNSPLASH_BANK = {
 // ==================== CONFIGURAÇÃO PADRÃO ====================
 const DEFAULT_CONFIG = {
   preset: "classico",
-  bgMode: "unsplash", // 'unsplash' | 'custom' | 'gradient'
+  bgMode: "unsplash",
   bgAutoUnsplash: true,
   unsplashQuery: "",
   bgGradTop: "#C98A4B",
@@ -789,14 +789,14 @@ async function gerarConteudoGroq(tema, qtd, limite, coverPrompt) {
       "Content-Type": "application/json"
     },
     body: JSON.stringify({
-      model: "llama-3.3-70b-versatile",
+      model: "openai/gpt-oss-120b",
       messages: [
         { role: "system", content: promptSistema },
         { role: "user", content: "Gere o carrossel sobre: " + tema }
       ],
       response_format: { type: "json_object" },
       temperature: 0.7,
-      max_tokens: 2200
+      max_tokens: 3000
     })
   });
 

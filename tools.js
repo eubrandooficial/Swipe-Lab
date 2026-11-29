@@ -42,7 +42,7 @@ async function copyText(text, successMsg = "Copiado para a área de transferênc
   }
 }
 
-async function callGroqJson(systemPrompt, userPrompt, maxTokens = 900) {
+async function callGroqJson(systemPrompt, userPrompt, maxTokens = 1800) {
   const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
     method: "POST",
     headers: {
@@ -50,7 +50,7 @@ async function callGroqJson(systemPrompt, userPrompt, maxTokens = 900) {
       "Content-Type": "application/json"
     },
     body: JSON.stringify({
-      model: "llama-3.3-70b-versatile",
+      model: "openai/gpt-oss-120b",
       messages: [
         { role: "system", content: systemPrompt },
         { role: "user", content: userPrompt }
@@ -194,7 +194,7 @@ async function handleGenerateTags() {
       `{"hashtags":["#exemplo1","#exemplo2"],"tags":["exemplo 1","exemplo 2"]}\n` +
       `Gere 15 hashtags relevantes (com # e sem espaços) em "hashtags", e 15 tags/palavras-chave de busca (SEM # e separadas naturalmente) em "tags", em português do Brasil, relacionadas ao tema.`;
 
-    const parsed = await callGroqJson(systemPrompt, `Tema ou título: ${topic}`, 1000);
+    const parsed = await callGroqJson(systemPrompt, `Tema ou título: ${topic}`, 1800);
 
     const rawHashtags = Array.isArray(parsed.hashtags) ? parsed.hashtags : [];
     const rawTags = Array.isArray(parsed.tags) ? parsed.tags : [];
